@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chérie</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            night: '#09060c',
+            plum: '#160f1d',
+            roseGlow: '#ff5c8a',
+            blush: '#ffa6c1',
+            lavender: '#c084fc',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Single source of truth for dark rose & lavender theme */
+    :root {
+      --bg-deep: #09060c;
+      --rose: #ff5c8a;
+      --blush: #ffa6c1;
+      --lavender: #c084fc;
+      --glass-bg: rgba(25, 16, 33, 0.62);
+      --glass-border: rgba(255, 166, 193, 0.16);
+    }
+
+    html, body {
+      background-color: var(--bg-deep);
+      color: #fdf2f8;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 92, 138, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 15%, rgba(192, 132, 252, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 158, 187, 0.14), transparent 50%),
+        var(--bg-deep);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.12); }
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 92, 138, 0.45);
+      box-shadow: 0 25px 55px rgba(255, 92, 138, 0.16);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(255, 92, 138, 0.35); }
+      50% { box-shadow: 0 0 45px rgba(255, 92, 138, 0.65), 0 0 70px rgba(192, 132, 252, 0.25); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes cuteShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      15% { transform: translateX(-10px) rotate(-3deg); }
+      30% { transform: translateX(10px) rotate(3deg); }
+      45% { transform: translateX(-8px) rotate(-2deg); }
+      60% { transform: translateX(8px) rotate(2deg); }
+      75% { transform: translateX(-4px) rotate(-1deg); }
+    }
+    .animate-shake {
+      animation: cuteShake 0.6s ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+    .animate-heartbeat {
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .text-romantic {
+      background: linear-gradient(120deg, #ffd1dc 0%, var(--rose) 45%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose) 0%, #d946ef 100%);
+      box-shadow: 0 10px 28px rgba(255, 92, 138, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-rose:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(255, 92, 138, 0.5);
+      filter: brightness(1.08);
+    }
+    .btn-rose:active {
+      transform: scale(0.97);
+    }
+
+    .polaroid {
+      background: rgba(28, 18, 36, 0.85);
+      border: 1px solid rgba(255, 166, 193, 0.2);
+      padding: 10px 10px 18px 10px;
+      border-radius: 18px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      border-color: rgba(255, 92, 138, 0.6);
+    }
+
+    .envelope-flap {
+      clip-path: polygon(0 0, 50% 62%, 100% 0);
+      transition: transform 0.45s ease;
+      transform-origin: top center;
+    }
+    .envelope-card:hover .envelope-flap {
+      transform: rotateX(160deg);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 92, 138, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 92, 138, 0.6); }
+
+    #particlesCanvas, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #particlesCanvas { z-index: 1; }
+    #fxCanvas { z-index: 90; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .pb-safe {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-500/40 selection:text-white">
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb w-80 h-80 bg-rose-500/40 -top-20 -left-16"></div>
+    <div class="orb w-96 h-96 bg-purple-500/35 top-1/4 -right-24" style="animation-delay: -5s;"></div>
+    <div class="orb w-72 h-72 bg-pink-400/30 bottom-10 left-1/3" style="animation-delay: -9s;"></div>
+  </div>
+
+  <canvas id="particlesCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden">
+    <div class="glass px-5 py-3 rounded-full text-sm font-medium text-pink-100 flex items-center gap-2.5 border-rose-400/40 shadow-2xl">
+      <span id="toastIcon">✨</span>
+      <span id="toastMsg">Saved!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STEP 1: PASSKEY GATE (#gate)
+       ========================================================= -->
+  <section id="gate" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="pointer-events-none fixed inset-0 overflow-hidden select-none opacity-65">
+      <span class="absolute top-[12%] left-[10%] text-2xl sm:text-3xl animate-float-slow">💌</span>
+      <span class="absolute top-[18%] right-[12%] text-2xl sm:text-3xl animate-float-slow" style="animation-delay: 1s;">🥂</span>
+      <span class="absolute bottom-[16%] left-[14%] text-2xl sm:text-3xl animate-float-slow" style="animation-delay: 1.7s;">🌹</span>
+      <span class="absolute bottom-[20%] right-[10%] text-2xl sm:text-3xl animate-float-slow" style="animation-delay: 0.6s;">✨</span>
+      <span class="absolute top-[52%] left-[5%] text-xl sm:text-2xl animate-float-slow" style="animation-delay: 2.1s;">💕</span>
+      <span class="absolute top-[48%] right-[6%] text-xl sm:text-2xl animate-float-slow" style="animation-delay: 1.4s;">🥺</span>
+    </div>
+
+    <div id="gateCard" class="glass relative w-full max-w-md rounded-3xl p-7 sm:p-9 text-center fade-up">
+      <div class="mx-auto w-28 h-28 mb-4 relative flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-rose-500/30 to-purple-500/30 blur-xl animate-pulse"></div>
+        <svg viewBox="0 0 120 120" class="w-24 h-24 relative z-10 animate-heartbeat drop-shadow-[0_0_16px_rgba(255,92,138,0.55)]">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff8fab"/>
+              <stop offset="50%" stop-color="#ff4d7d"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 100 C25 74, 10 52, 10 34 C10 18, 23 8, 37 8 C47 8, 55 14, 60 22 C65 14, 73 8, 83 8 C97 8, 110 18, 110 34 C110 52, 95 74, 60 100 Z" fill="url(#heartGrad)"/>
+          <circle cx="42" cy="46" r="4" fill="#2b0f1f"/>
+          <circle cx="43.5" cy="44.5" r="1.4" fill="#ffffff"/>
+          <circle cx="78" cy="46" r="4" fill="#2b0f1f"/>
+          <circle cx="79.5" cy="44.5" r="1.4" fill="#ffffff"/>
+          <ellipse cx="32" cy="54" rx="6" ry="3.2" fill="#ffd1dc" opacity="0.65"/>
+          <ellipse cx="88" cy="54" rx="6" ry="3.2" fill="#ffd1dc" opacity="0.65"/>
+          <path d="M52 54 Q60 62 68 54" stroke="#2b0f1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M98 14 L100 20 L106 22 L100 24 L98 30 L96 24 L90 22 L96 20 Z" fill="#fef08a"/>
+          <path d="M18 18 L19.5 22 L23.5 23.5 L19.5 25 L18 29 L16.5 25 L12.5 23.5 L16.5 22 Z" fill="#fef08a"/>
+        </svg>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-500/15 text-pink-200 border border-rose-400/25 mb-3">
+        <span>✨</span> New Year Surprise • Just For You
+      </span>
+
+      <h1 id="gateTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-romantic tracking-tight mb-2">
+        Chérie
+      </h1>
+      <p class="text-sm text-pink-100/75 leading-relaxed mb-6">
+        Hey gorgeous… I built a tiny universe just for us. Enter your birthday passkey to unlock your New Year surprise. 🔥💕
+      </p>
+
+      <form id="passkeyForm" class="space-y-4">
+        <div class="relative">
+          <input
+            id="passkeyInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Enter passkey (default: 0905)"
+            class="w-full text-center tracking-[0.3em] text-lg font-semibold rounded-2xl bg-black/40 border border-pink-300/25 px-5 py-3.5 text-white placeholder:tracking-normal placeholder:font-normal placeholder:text-pink-200/40 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-500/30 transition"
+          />
+          <button type="button" id="togglePassVis" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-pink-200/60 hover:text-pink-100 text-sm px-2 py-1" title="Show/Hide">
+            👁️
+          </button>
+        </div>
+
+        <p id="passkeyError" class="text-xs text-rose-300 min-h-[1rem] font-medium"></p>
+
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3.5 px-6 font-semibold text-white text-base pulse-glow flex items-center justify-center gap-2">
+          <span>Unlock Our World</span>
+          <span>💖</span>
+        </button>
+      </form>
+
+      <p class="mt-5 text-[11px] text-pink-200/45 flex items-center justify-center gap-1.5">
+        <span id="syncDotGate" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+        <span id="syncTextGate">Checking keepsake sync…</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STEP 2: PLAYFUL CONFIRMATION MODAL
+       ========================================================= -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div id="confirmCard" class="glass w-full max-w-sm rounded-3xl p-7 text-center border-rose-400/35 fade-up">
+      <div id="confirmSticker" class="mx-auto w-28 h-28 mb-4 flex items-center justify-center">
+        <div class="text-7xl animate-float-slow select-none">🥺💕</div>
+      </div>
+
+      <h2 id="confirmTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-white mb-2">
+        Is it really you? 🥺💕
+      </h2>
+      <p id="confirmSubtitle" class="text-sm text-pink-100/80 leading-relaxed mb-6">
+        Be honest… are you the prettiest girl alive and my favorite person to marry?
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="confirmYesBtn" class="btn-rose flex-1 rounded-2xl py-3 px-4 font-semibold text-white text-sm sm:text-base">
+          Yes, it's me! ❤️
+        </button>
+        <button id="confirmNoBtn" class="flex-1 rounded-2xl py-3 px-4 font-medium text-pink-100 bg-white/10 hover:bg-white/15 border border-white/15 transition text-sm sm:text-base">
+          No 🙄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APP (#site)
+       ========================================================= -->
+  <main id="site" class="relative z-10 hidden pb-safe">
+    <!-- Sticky Top Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#09060c]/75 border-b border-pink-200/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="#top" class="font-serif text-lg sm:text-xl font-semibold text-romantic whitespace-nowrap shrink-0">
+          Us ♡
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+          <a href="#memories" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Memories</a>
+          <a href="#videos" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Videos</a>
+          <a href="#songs" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Songs</a>
+          <a href="#letters" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Letters</a>
+          <a href="#openWhen" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">Open When</a>
+          <a href="#finale" class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-pink-100/80 hover:text-white hover:bg-white/10 transition whitespace-nowrap">One Last Thing</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="downloadBackupBtn" title="Download HTML Backup" class="p-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-pink-100 text-sm transition">
+            📥
+          </button>
+          <button id="openSettingsBtn" title="Settings & Sync" class="p-2 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-pink-100 text-sm transition">
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium text-pink-200 mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="cloudDot"></span>
+        <span id="cloudStatus">Happy New Year, My Love ✨</span>
+      </div>
+
+      <h1 id="heroTitle" class="font-serif text-4xl sm:text-6xl font-semibold leading-tight text-romantic mb-4">
+        Chérie
+      </h1>
+      <p id="heroSubtitle" class="max-w-2xl mx-auto text-sm sm:text-base text-pink-100/80 leading-relaxed mb-7">
+        Every laugh, every late-night call, every song that reminds me of you—all tucked into one little corner of the internet. Here’s to this New Year, and every year after that with you.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#memories" class="btn-rose rounded-full px-6 py-3 text-sm font-semibold text-white">
+          Explore Our Memories 💕
+        </a>
+        <button id="celebrateQuickBtn" class="glass rounded-full px-6 py-3 text-sm font-medium text-pink-100 hover:bg-white/10 transition">
+          Launch Hearts & Sparkles 🎆
+        </button>
+      </div>
+    </section>
+
+    <!-- GitHub Pages & Mobile Video Workflow Banner -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-4">
+      <div class="glass rounded-2xl p-4 sm:p-5 border-purple-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-pink-100/85">
+        <div class="flex items-start gap-3">
+          <span class="text-xl shrink-0">📱</span>
+          <div>
+            <p class="font-semibold text-white">GitHub Pages + Phone Video Tip</p>
+            <p class="text-pink-200/75 mt-0.5">
+              For videos to show up on her phone without login/upload issues, paste a <strong>YouTube</strong>, <strong>Google Drive</strong> (anyone with link), or <strong>MP4/WebM</strong> URL—or configure <strong>Firebase</strong> in ⚙️ Settings for cross-device sync. Local phone file picks only preview on your current browser.
+            </p>
+          </div>
+        </div>
+        <button onclick="openModal('settingsModal')" class="shrink-0 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition self-start sm:self-center">
+          Configure Sync ⚙️
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. MEMORIES (PHOTOS) -->
+    <section id="memories" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-rose-300 font-semibold mb-1">Polaroid Wall</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Our Memories 📸</h2>
+        </div>
+        <button onclick="openModal('photoModal')" class="btn-rose rounded-full px-5 py-2.5 text-sm font-semibold text-white flex items-center gap-2">
+          <span>+</span><span>Add Photo</span>
+        </button>
+      </div>
+      <div id="photosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 2. VIDEOS -->
+    <section id="videos" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-purple-300 font-semibold mb-1">Moving Moments</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Our Videos 🎬</h2>
+        </div>
+        <button onclick="openModal('videoModal')" class="btn-rose rounded-full px-5 py-2.5 text-sm font-semibold text-white flex items-center gap-2">
+          <span>+</span><span>Add Video</span>
+        </button>
+      </div>
+      <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- 3. SONGS -->
+    <section id="songs" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-pink-300 font-semibold mb-1">Soundtrack of Us</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Our Playlist 🎵</h2>
+        </div>
+        <button onclick="openModal('songModal')" class="btn-rose rounded-full px-5 py-2.5 text-sm font-semibold text-white flex items-center gap-2">
+          <span>+</span><span>Add Song</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="glass rounded-3xl p-6 lg:col-span-2 flex flex-col justify-between">
+          <div>
+            <div id="playerStage" class="w-full aspect-square max-h-56 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/30 via-purple-600/25 to-pink-400/20 border border-pink-300/20 flex items-center justify-center mb-5 overflow-hidden">
+              <div id="vinylIcon" class="text-7xl select-none transition-transform duration-500">💿</div>
+            </div>
+            <p class="text-xs uppercase tracking-widest text-rose-300 mb-1">Now Playing</p>
+            <h3 id="playerTitle" class="font-serif text-2xl font-semibold text-white truncate">Select a song</h3>
+            <p id="playerArtist" class="text-sm text-pink-200/70 truncate">Our romantic soundtrack</p>
+            <p id="playerNote" class="text-xs text-pink-100/60 italic mt-2 min-h-[2rem]"></p>
+          </div>
+
+          <div class="mt-5 space-y-3">
+            <input id="audioProgress" type="range" min="0" max="100" value="0" class="w-full accent-rose-500 cursor-pointer h-1.5 rounded-full bg-white/15">
+            <div class="flex items-center justify-between text-[11px] text-pink-200/60">
+              <span id="audioCurrent">0:00</span>
+              <span id="audioDuration">0:00</span>
+            </div>
+            <div class="flex items-center justify-center gap-4 pt-1">
+              <button id="prevSongBtn" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition">⏮️</button>
+              <button id="playPauseBtn" class="btn-rose w-14 h-14 rounded-full text-xl text-white flex items-center justify-center">▶️</button>
+              <button id="nextSongBtn" class="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition">⏭️</button>
+            </div>
+            <audio id="audioEl" class="hidden"></audio>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-4 sm:p-6 lg:col-span-3">
+          <div id="songsList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LETTERS -->
+    <section id="letters" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-rose-300 font-semibold mb-1">From My Heart</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Love Letters 💌</h2>
+        </div>
+        <button onclick="openModal('letterModal')" class="btn-rose rounded-full px-5 py-2.5 text-sm font-semibold text-white flex items-center gap-2">
+          <span>+</span><span>Add Letter</span>
+        </button>
+      </div>
+      <div id="lettersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 5. OPEN WHEN -->
+    <section id="openWhen" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-purple-300 font-semibold mb-1">Little Reminders</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">Open When… 🥺</h2>
+        </div>
+        <button onclick="openModal('noteModal')" class="btn-rose rounded-full px-5 py-2.5 text-sm font-semibold text-white flex items-center gap-2">
+          <span>+</span><span>Add Note</span>
+        </button>
+      </div>
+      <div id="notesGrid" class="flex flex-wrap gap-3.5"></div>
+    </section>
+
+    <!-- 6. ONE LAST THING -->
+    <section id="finale" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+      <div class="glass rounded-[2rem] p-8 sm:p-12 border-rose-400/30 relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-rose-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-purple-500/20 blur-3xl pointer-events-none"></div>
+
+        <p class="text-xs uppercase tracking-[0.25em] text-rose-300 font-semibold mb-3">One Last Thing</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-romantic mb-4">
+          Happy New Year, My Forever ♡
+        </h2>
+        <p class="max-w-xl mx-auto text-sm sm:text-base text-pink-100/80 leading-relaxed mb-8">
+          If I had to live a thousand lifetimes, I’d find you in every single one of them. Thank you for being my peace, my favorite chaos, and the person I want to grow old with. 💍✨
+        </p>
+
+        <div id="countdownBox" class="grid grid-cols-4 gap-3 max-w-md mx-auto mb-8">
+          <div class="rounded-2xl bg-black/35 border border-pink-200/15 py-3 px-2">
+            <div id="cdDays" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-pink-200/60">Days</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-pink-200/15 py-3 px-2">
+            <div id="cdHours" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-pink-200/60">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-pink-200/15 py-3 px-2">
+            <div id="cdMins" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-pink-200/60">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-pink-200/15 py-3 px-2">
+            <div id="cdSecs" class="text-2xl sm:text-3xl font-bold text-white">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-pink-200/60">Secs</div>
+          </div>
+        </div>
+
+        <button id="finaleFireworksBtn" class="btn-rose rounded-full px-8 py-4 text-base font-semibold text-white pulse-glow inline-flex items-center gap-2.5">
+          <span>Celebrate Us Forever</span>
+          <span>🎆💍</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center py-8 px-4 text-xs text-pink-200/45">
+      Made with endless love for you ♡ • Ready for GitHub Pages
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODALS
+       ========================================================= -->
+
+  <!-- Add Photo Modal -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Add Memory Photo 📸</h3>
+        <button onclick="closeModal('photoModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="photoForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Upload Photo (auto-compressed)</label>
+          <input id="photoFile" type="file" accept="image/*" class="w-full text-xs text-pink-100 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-rose-500/25 file:text-pink-100 hover:file:bg-rose-500/40 cursor-pointer" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Or paste Image URL</label>
+          <input id="photoUrl" type="url" placeholder="https://..." class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Caption</label>
+          <input id="photoCaption" required type="text" placeholder="That smile I fell in love with…" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Date / Memory Tag</label>
+          <input id="photoDate" type="text" placeholder="e.g. Dec 2026" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Save Photo 💕</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Add Video 🎬</h3>
+        <button onclick="closeModal('videoModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="videoForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Video Title</label>
+          <input id="videoTitle" required type="text" placeholder="Our cutest reel" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Paste Video Link (YouTube, Shorts, Google Drive, MP4, WebM)</label>
+          <input id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=... or drive.google.com/..." class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Or Pick Local Phone Video (preview only)</label>
+          <input id="videoFile" type="file" accept="video/*" class="w-full text-xs text-pink-100 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-purple-500/25 file:text-pink-100 hover:file:bg-purple-500/40 cursor-pointer" />
+          <p class="text-[11px] text-amber-300/90 mt-1.5 leading-relaxed">
+            ⚠️ Local-only uploads use a temporary browser preview and <strong>will NOT appear on her phone</strong> unless hosted via URL (YouTube/Drive/MP4) or synced via Firebase.
+          </p>
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Caption / Note</label>
+          <input id="videoCaption" type="text" placeholder="I replay this every time I miss you" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Save Video ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Song Modal -->
+  <div id="songModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Add Song 🎵</h3>
+        <button onclick="closeModal('songModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="songForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Song Title</label>
+          <input id="songTitle" required type="text" placeholder="Perfect" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Artist</label>
+          <input id="songArtist" type="text" placeholder="Ed Sheeran" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Audio URL (.mp3 / .ogg) or YouTube Link — optional</label>
+          <input id="songUrl" type="url" placeholder="https://www.youtube.com/embed/..." class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Why this song reminds me of you</label>
+          <input id="songNote" type="text" placeholder="Slow dancing in our kitchen energy…" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Add to Playlist 💖</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Letter Modal -->
+  <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Write a Love Letter 💌</h3>
+        <button onclick="closeModal('letterModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="letterForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Title</label>
+          <input id="letterTitle" required type="text" placeholder="To the girl who stole my heart" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Your Letter</label>
+          <textarea id="letterBody" required rows="5" placeholder="Write everything your heart wants to say…" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400 resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Seal & Save Letter 💌</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Open When Note Modal -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Add "Open When" Note 🥺</h3>
+        <button onclick="closeModal('noteModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="noteForm" class="space-y-4">
+        <div class="grid grid-cols-4 gap-3">
+          <div class="col-span-1">
+            <label class="block text-xs text-pink-200/80 mb-1.5">Emoji</label>
+            <input id="noteEmoji" type="text" value="💕" maxlength="4" class="w-full text-center rounded-xl bg-black/40 border border-pink-200/20 px-2 py-2.5 text-lg text-white focus:outline-none focus:border-rose-400" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs text-pink-200/80 mb-1.5">Button Label</label>
+            <input id="noteLabel" required type="text" placeholder="Open when you miss me" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Pop-up Message</label>
+          <textarea id="noteMessage" required rows="3" placeholder="Close your eyes and imagine me hugging you super tight…" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400 resize-none"></textarea>
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Save Pop-up Note ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-2xl font-semibold text-white">Settings & Sync ⚙️</h3>
+        <button onclick="closeModal('settingsModal')" class="text-pink-200/70 hover:text-white text-xl">✕</button>
+      </div>
+      <form id="settingsForm" class="space-y-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Login Passkey (her birthday date)</label>
+          <input id="settingPasskey" required type="text" placeholder="0905" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Couple Title</label>
+          <input id="settingTitle" type="text" placeholder="Chérie" class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-rose-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1.5">Optional Firebase Config JSON (for cross-device sync on GitHub Pages)</label>
+          <textarea id="settingFirebase" rows="4" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full rounded-xl bg-black/40 border border-pink-200/20 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-rose-400"></textarea>
+          <p class="text-[11px] text-pink-200/50 mt-1">Leave blank to use local browser storage on this device.</p>
+        </div>
+        <button type="submit" class="btn-rose w-full rounded-2xl py-3 font-semibold text-white text-sm">Save Settings ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg" onclick="closeModal('lightboxModal')">
+    <div class="max-w-3xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Memory" class="max-h-[75vh] mx-auto rounded-2xl border border-pink-200/20 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="font-serif text-xl text-white mt-4"></p>
+      <p id="lightboxDate" class="text-xs text-pink-200/70 mt-1"></p>
+      <button onclick="closeModal('lightboxModal')" class="mt-4 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm text-white">Close</button>
+    </div>
+  </div>
+
+  <!-- Read Letter Modal -->
+  <div id="readLetterModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="closeModal('readLetterModal')">
+    <div class="glass max-w-lg w-full rounded-3xl p-7 sm:p-9 border-rose-400/35 relative" onclick="event.stopPropagation()">
+      <button onclick="closeModal('readLetterModal')" class="absolute top-5 right-5 text-pink-200/70 hover:text-white text-xl">✕</button>
+      <div class="text-3xl mb-3">💌</div>
+      <h3 id="readLetterTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-romantic mb-4"></h3>
+      <p id="readLetterBody" class="text-sm sm:text-base text-pink-100/90 leading-relaxed whitespace-pre-wrap max-h-[55vh] overflow-y-auto pr-1"></p>
+    </div>
+  </div>
+
+  <!-- Read Note Modal -->
+  <div id="readNoteModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md" onclick="closeModal('readNoteModal')">
+    <div class="glass max-w-sm w-full rounded-3xl p-8 text-center border-rose-400/40" onclick="event.stopPropagation()">
+      <div id="readNoteEmoji" class="text-6xl mb-4 animate-heartbeat">💕</div>
+      <h3 id="readNoteLabel" class="font-serif text-2xl font-semibold text-white mb-3"></h3>
+      <p id="readNoteMessage" class="text-sm sm:text-base text-pink-100/90 leading-relaxed mb-6"></p>
+      <button onclick="closeModal('readNoteModal')" class="btn-rose rounded-full px-6 py-2.5 text-sm font-semibold text-white">Aww, I love you! ❤️</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APP LOGIC (Local Storage + Optional Firebase Firestore)
+       ========================================================= -->
+  <script type="module">
+    const STORAGE_KEY = 'us_keepsake_v3';
+    const FB_CONFIG_KEY = 'us_keepsake_firebase_cfg';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'us-keepsake-github';
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudUnsubscribers = [];
+    let isYoutubePlaying = false;
+
+    const defaultState = {
+      passkey: '0905',
+      siteTitle: 'Chérie',
+      noCount: 0,
+      activeSongIdx: 0,
+      photos: [
+        {
+          id: 'demo-p1',
+          url: 'https://varmn-web.github.io/Mineee/Screenshot_20261223-230327_Files%20by%20Google.png',
+          caption: 'The person who will always be cared until my last breath.',
+          date: 'Forever Memory',
+          createdAt: 1
+        }
+      ],
+      videos: [
+        {
+          id: 'demo-v1',
+          url: 'https://varmn-web.github.io/Mineee/Snapchat-1784245289.mp4',
+          title: 'Us',
+          caption: 'Our favorite little clip 💕',
+          createdAt: 1
+        }
+      ],
+      songs: [
+        {
+          id: 'demo-s1',
+          title: 'Main tera main tera!',
+          artist: 'Arjith Singh',
+          url: 'https://www.youtube.com/embed/8quKfQmxwcU',
+          note: 'Loveeee beingggg withhhhh youuuu alwaysssss, luvvvvv uuuuu!!!!!!!',
+          createdAt: 1
+        }
+      ],
+      letters: [
+        {
+          id: 'demo-l1',
+          title: 'Happy New Year, My Love',
+          body: "Hi pondatiiiii luvv uu ummahh💋😚 missinggg uu soo muchhhh 😭💋\n\nEnakku unne kalyanam pannitu jolly vaazhanum nu aasa padren pls kalayanam pannikalama🥺💋😭.\n\nEnakku ellame nee thaan ipooo career and nee thaan Aduthu fullahh focuss vera yaarum illee 🥺💗",
+          createdAt: 1
+        }
+      ],
+      notes: [
+        { id: 'demo-n1', emoji: '🥺', label: 'Open when you miss me', message: 'Close your eyes for 3 seconds and imagine me pulling you into the tightest hug. I miss you even more. 💕', createdAt: 1 },
+        { id: 'demo-n2', emoji: '💋', label: 'Open when you need a kiss', message: 'Official coupon for 100 forehead kisses and at least 10 distracting ones next time I see you. 😘🔥', createdAt: 2 },
+        { id: 'demo-n3', emoji: '🌧️', label: 'Open when you’re sad', message: 'You never have to carry anything alone. Call me—I’m always on your team. ❤️', createdAt: 3 },
+        { id: 'demo-n4', emoji: '💍', label: 'Open when you wonder about us', message: 'You’re literally the person I want to wake up next to for the rest of my life. ✨', createdAt: 4 },
+      ]
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          photos: Array.isArray(parsed.photos) && parsed.photos.length ? parsed.photos : structuredClone(defaultState.photos),
+          videos: Array.isArray(parsed.videos) && parsed.videos.length ? parsed.videos : structuredClone(defaultState.videos),
+          songs: Array.isArray(parsed.songs) && parsed.songs.length ? parsed.songs : structuredClone(defaultState.songs),
+          letters: Array.isArray(parsed.letters) && parsed.letters.length ? parsed.letters : structuredClone(defaultState.letters),
+          notes: Array.isArray(parsed.notes) && parsed.notes.length ? parsed.notes : structuredClone(defaultState.notes),
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    const state = loadLocalState();
+
+    function saveLocalState() {
+      try {
+        const safeState = {
+          ...state,
+          videos: state.videos.map((v) => v.isLocalBlob ? { ...v, url: '', isLocalBlob: false, localOnlyExpired: true } : v)
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(safeState));
+      } catch (err) {
+        console.warn('LocalStorage save warning:', err);
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg, icon = '✨') {
+      const toast = $('toast');
+      $('toastIcon').textContent = icon;
+      $('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    window.openModal = (id) => {
+      const m = $(id);
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeModal = (id) => {
+      const m = $(id);
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function applySiteTitle() {
+      document.title = state.siteTitle;
+      $('heroTitle').textContent = state.siteTitle;
+      $('gateTitle').textContent = state.siteTitle;
+    }
+
+    // ---------- Optional Firebase Sync ----------
+    function getFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined') {
+        try { return JSON.parse(__firebase_config); } catch {}
+      }
+      const saved = localStorage.getItem(FB_CONFIG_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+      return null;
+    }
+
+    async function initSync() {
+      applySiteTitle();
+      const cfg = getFirebaseConfig();
+      if (!cfg) {
+        $('syncDotGate').className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
+        $('syncTextGate').textContent = 'Ready (local browser storage • GitHub Pages)';
+        $('cloudDot').className = 'w-2 h-2 rounded-full bg-amber-400';
+        $('cloudStatus').textContent = 'Local Mode (Add Firebase in ⚙️ for cross-device sync)';
+        renderAll();
+        return;
+      }
+
+      try {
+        cloudUnsubscribers.forEach((fn) => fn());
+        cloudUnsubscribers = [];
+
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+        const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+        const { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+
+        window.__fb = { collection, doc, setDoc, addDoc, deleteDoc };
+
+        $('syncDotGate').className = 'w-2 h-2 rounded-full bg-emerald-400 inline-block';
+        $('syncTextGate').textContent = 'Cloud keepsake synced across devices';
+        $('cloudDot').className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        $('cloudStatus').textContent = 'Synced to Cloud ✨';
+
+        const pubCol = (name) => collection(db, 'artifacts', appId, 'public', 'data', name);
+
+        cloudUnsubscribers.push(
+          onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'config', 'main'), (snap) => {
+            if (snap.exists()) {
+              const d = snap.data();
+              if (d.passkey) state.passkey = String(d.passkey);
+              if (d.siteTitle) state.siteTitle = d.siteTitle;
+              applySiteTitle();
+              saveLocalState();
+            }
+          })
+        );
+
+        const watchCol = (key, sortDesc = true) => {
+          cloudUnsubscribers.push(
+            onSnapshot(pubCol(key), (snap) => {
+              if (!snap.empty) {
+                state[key] = snap.docs
+                  .map((d) => ({ id: d.id, ...d.data() }))
+                  .sort((a, b) => sortDesc ? (b.createdAt || 0) - (a.createdAt || 0) : (a.createdAt || 0) - (b.createdAt || 0));
+                saveLocalState();
+              }
+              renderAll();
+            })
+          );
+        };
+
+        watchCol('photos', true);
+        watchCol('videos', true);
+        watchCol('songs', false);
+        watchCol('letters', true);
+        watchCol('notes', false);
+      } catch (err) {
+        console.error('Firebase sync error:', err);
+        $('syncDotGate').className = 'w-2 h-2 rounded-full bg-rose-400 inline-block';
+        $('syncTextGate').textContent = 'Firebase error — using local storage';
+        renderAll();
+      }
+    }
+
+    // ---------- Passkey Gate & Confirmation ----------
+    $('togglePassVis').addEventListener('click', () => {
+      const inp = $('passkeyInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('passkeyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = $('passkeyInput').value.trim();
+      if (!val) {
+        $('passkeyError').textContent = 'Enter your birthday passkey, cutie 🥺';
+        return;
+      }
+      if (val === String(state.passkey)) {
+        $('passkeyError').textContent = '';
+        state.noCount = 0;
+        resetConfirmModal();
+        openModal('confirmModal');
+      } else {
+        $('passkeyError').textContent = 'Wrong passkey! Hint: your special day (default 0905) 💕';
+        const card = $('gateCard');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth;
+        card.classList.add('animate-shake');
+      }
+    });
+
+    function resetConfirmModal() {
+      $('confirmSticker').innerHTML = `<div class="text-7xl animate-float-slow select-none">🥺💕</div>`;
+      $('confirmTitle').textContent = 'Is it really you? 🥺💕';
+      $('confirmSubtitle').textContent = 'Be honest… are you the prettiest girl alive and my favorite person to marry?';
+    }
+
+    $('confirmNoBtn').addEventListener('click', () => {
+      state.noCount++;
+      const card = $('confirmCard');
+      card.classList.remove('animate-shake');
+      void card.offsetWidth;
+      card.classList.add('animate-shake');
+
+      const angryResponses = [
+        { emoji: '😤💢', title: 'Excuse me?!', msg: 'Then who are you, an impostor?! Go get my baby right now!!' },
+        { emoji: '😠🔥', title: 'Nope, not buying it!', msg: 'Stop playing with me and click YES already, cute troublemaker! 🥺' },
+        { emoji: '😾💔', title: 'My heart is pouting…', msg: 'I literally made this whole website for you and you said NO?! Try again! 💕' },
+      ];
+      const pick = angryResponses[(state.noCount - 1) % angryResponses.length];
+      $('confirmSticker').innerHTML = `<div class="text-7xl select-none">${pick.emoji}</div>`;
+      $('confirmTitle').textContent = pick.title;
+      $('confirmSubtitle').textContent = pick.msg;
+    });
+
+    $('confirmYesBtn').addEventListener('click', () => {
+      closeModal('confirmModal');
+      $('gate').classList.add('hidden');
+      $('site').classList.remove('hidden');
+      burstCelebration(90);
+      showToast('Welcome home, gorgeous! 💕', '🎉');
+      renderAll();
+    });
+
+    // ---------- Video & Song URL Converters ----------
+    function getYoutubeId(url = '') {
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function getYoutubeEmbed(url = '', autoplay = false) {
+      const id = getYoutubeId(url);
+      if (!id) return null;
+      return `https://www.youtube.com/embed/${id}${autoplay ? '?autoplay=1' : ''}`;
+    }
+
+    function getDrivePreview(url = '') {
+      const m = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+      const q = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (url.includes('drive.google.com') && q) return `https://drive.google.com/file/d/${q[1]}/preview`;
+      return null;
+    }
+
+    // ---------- Photo Compression ----------
+    function compressImage(file, maxWidth = 820, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ---------- Renderers ----------
+    function renderAll() {
+      renderPhotos();
+      renderVideos();
+      renderSongs();
+      renderLetters();
+      renderNotes();
+    }
+
+    function renderPhotos() {
+      const grid = $('photosGrid');
+      if (!state.photos.length) {
+        grid.innerHTML = `<p class="text-pink-200/60 text-sm col-span-full glass rounded-2xl p-8 text-center">No photos yet. Click "+ Add Photo" to start your memory wall! 💕</p>`;
+        return;
+      }
+      const fallbackImg = 'https://placehold.co/600x600/2a1230/ffa6c1?text=Memory';
+      grid.innerHTML = state.photos.map((p, idx) => {
+        const tilt = idx % 2 === 0 ? '-rotate-1' : 'rotate-1';
+        return `
+          <div class="polaroid relative group ${tilt} cursor-pointer" onclick="viewPhoto('${escapeHtml(p.id)}')">
+            <div class="aspect-[4/4.3] w-full overflow-hidden rounded-xl bg-black/40">
+              <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption)}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" data-fallback="${fallbackImg}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" />
+            </div>
+            <div class="pt-3 px-1">
+              <p class="font-serif text-base text-white leading-snug">${escapeHtml(p.caption)}</p>
+              <p class="text-[11px] text-pink-200/60 mt-1">${escapeHtml(p.date || '')}</p>
+            </div>
+            <button onclick="event.stopPropagation(); deleteItem('photos', '${escapeHtml(p.id)}')" class="opacity-75 sm:opacity-0 group-hover:opacity-100 transition absolute top-3 right-3 bg-black/65 hover:bg-rose-600 text-white text-xs w-7 h-7 rounded-full flex items-center justify-center" title="Delete">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.viewPhoto = (id) => {
+      const p = state.photos.find((x) => x.id === id);
+      if (!p) return;
+      $('lightboxImg').src = p.url;
+      $('lightboxCaption').textContent = p.caption || '';
+      $('lightboxDate').textContent = p.date || '';
+      openModal('lightboxModal');
+    };
+
+    function renderVideos() {
+      const grid = $('videosGrid');
+      if (!state.videos.length) {
+        grid.innerHTML = `<p class="text-pink-200/60 text-sm col-span-full glass rounded-2xl p-8 text-center">No videos yet. Click "+ Add Video" to paste a YouTube, Google Drive, or MP4 link! 🎬</p>`;
+        return;
+      }
+      grid.innerHTML = state.videos.map((v) => {
+        const yt = getYoutubeEmbed(v.url || '');
+        const drive = getDrivePreview(v.url || '');
+        let media = '';
+        if (yt) {
+          media = `<iframe src="${yt}" class="w-full aspect-video rounded-xl" allowfullscreen loading="lazy"></iframe>`;
+        } else if (drive) {
+          media = `<iframe src="${drive}" class="w-full aspect-video rounded-xl" allow="autoplay" allowfullscreen loading="lazy"></iframe>`;
+        } else if (v.url) {
+          media = `<video src="${escapeHtml(v.url)}" controls playsinline class="w-full aspect-video rounded-xl bg-black"></video>`;
+        } else {
+          media = `<div class="w-full aspect-video rounded-xl bg-black/50 border border-amber-400/30 flex flex-col items-center justify-center p-4 text-center">
+            <span class="text-3xl mb-2">📱</span>
+            <p class="text-xs text-amber-200">Local phone preview expired after reload. Paste a YouTube, Google Drive, or MP4 link so it plays on her phone!</p>
+          </div>`;
+        }
+
+        const badge = v.isLocalBlob
+          ? `<span class="inline-block mt-2 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">Local preview only (not synced to her phone)</span>`
+          : '';
+
+        return `
+          <div class="glass glass-hover rounded-3xl p-4 relative group">
+            ${media}
+            <div class="pt-3 px-1 flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-serif text-lg text-white">${escapeHtml(v.title)}</h3>
+                <p class="text-xs text-pink-200/65 mt-0.5">${escapeHtml(v.caption || '')}</p>
+                ${badge}
+              </div>
+              <button onclick="deleteItem('videos', '${escapeHtml(v.id)}')" class="opacity-75 hover:opacity-100 text-rose-300 text-sm px-2 py-1" title="Delete">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSongs() {
+      const list = $('songsList');
+      if (!state.songs.length) {
+        list.innerHTML = `<p class="text-pink-200/60 text-sm p-6 text-center">Add songs that remind you of her! 🎵</p>`;
+        return;
+      }
+      if (state.activeSongIdx >= state.songs.length) state.activeSongIdx = 0;
+      list.innerHTML = state.songs.map((s, idx) => {
+        const active = idx === state.activeSongIdx;
+        return `
+          <div onclick="selectSong(${idx})" class="flex items-center justify-between gap-3 p-3.5 rounded-2xl cursor-pointer transition border ${active ? 'bg-rose-500/20 border-rose-400/45' : 'bg-white/5 hover:bg-white/10 border-transparent'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/40 to-purple-500/40 flex items-center justify-center text-base shrink-0">
+                ${active ? '🎶' : '🎵'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-white truncate">${escapeHtml(s.title)}</p>
+                <p class="text-xs text-pink-200/65 truncate">${escapeHtml(s.artist || 'Our Song')}</p>
+              </div>
+            </div>
+            <button onclick="event.stopPropagation(); deleteItem('songs', '${escapeHtml(s.id)}')" class="text-pink-200/45 hover:text-rose-300 text-sm px-2 py-1" title="Delete">✕</button>
+          </div>
+        `;
+      }).join('');
+      updatePlayerUI(false);
+    }
+
+    function updatePlayerUI(autoplayYoutube = false) {
+      const s = state.songs[state.activeSongIdx];
+      if (!s) return;
+      $('playerTitle').textContent = s.title;
+      $('playerArtist').textContent = s.artist || 'Our Song';
+      $('playerNote').textContent = s.note ? `"${s.note}"` : '';
+
+      const ytEmbed = getYoutubeEmbed(s.url || '', autoplayYoutube);
+      const audio = $('audioEl');
+      const stage = $('playerStage');
+
+      if (ytEmbed) {
+        audio.pause();
+        audio.removeAttribute('src');
+        stage.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full rounded-2xl" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        $('playPauseBtn').textContent = autoplayYoutube ? '⏸️' : '▶️';
+        isYoutubePlaying = autoplayYoutube;
+      } else {
+        stage.innerHTML = `<div id="vinylIcon" class="text-7xl select-none transition-transform duration-500 ${!audio.paused && s.url ? 'animate-spin' : ''}">💿</div>`;
+        if (s.url && audio.src !== s.url) audio.src = s.url;
+        else if (!s.url) audio.removeAttribute('src');
+        isYoutubePlaying = false;
+      }
+    }
+
+    window.selectSong = (idx) => {
+      state.activeSongIdx = idx;
+      saveLocalState();
+      renderSongs();
+      const s = state.songs[idx];
+      if (!s || !s.url) {
+        $('playPauseBtn').textContent = '▶️';
+        return;
+      }
+      if (getYoutubeId(s.url)) {
+        updatePlayerUI(true);
+      } else {
+        $('audioEl').play().catch(() => {});
+        $('playPauseBtn').textContent = '⏸️';
+        const vinyl = $('vinylIcon');
+        if (vinyl) vinyl.classList.add('animate-spin');
+      }
+    };
+
+    $('playPauseBtn').addEventListener('click', () => {
+      const audio = $('audioEl');
+      const s = state.songs[state.activeSongIdx];
+      if (!s || !s.url) {
+        showToast('Add a YouTube or .mp3 link in "+ Add Song" to play!', '🎶');
+        return;
+      }
+      if (getYoutubeId(s.url)) {
+        isYoutubePlaying = !isYoutubePlaying;
+        updatePlayerUI(isYoutubePlaying);
+        return;
+      }
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        $('playPauseBtn').textContent = '⏸️';
+        const vinyl = $('vinylIcon');
+        if (vinyl) vinyl.classList.add('animate-spin');
+      } else {
+        audio.pause();
+        $('playPauseBtn').textContent = '▶️';
+        const vinyl = $('vinylIcon');
+        if (vinyl) vinyl.classList.remove('animate-spin');
+      }
+    });
+
+    $('prevSongBtn').addEventListener('click', () => {
+      if (!state.songs.length) return;
+      window.selectSong((state.activeSongIdx - 1 + state.songs.length) % state.songs.length);
+    });
+
+    $('nextSongBtn').addEventListener('click', () => {
+      if (!state.songs.length) return;
+      window.selectSong((state.activeSongIdx + 1) % state.songs.length);
+    });
+
+    $('audioEl').addEventListener('timeupdate', () => {
+      const a = $('audioEl');
+      if (!a.duration) return;
+      $('audioProgress').value = (a.currentTime / a.duration) * 100;
+      $('audioCurrent').textContent = fmtTime(a.currentTime);
+      $('audioDuration').textContent = fmtTime(a.duration);
+    });
+
+    $('audioProgress').addEventListener('input', (e) => {
+      const a = $('audioEl');
+      if (a.duration) a.currentTime = (e.target.value / 100) * a.duration;
+    });
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function renderLetters() {
+      const grid = $('lettersGrid');
+      if (!state.letters.length) {
+        grid.innerHTML = `<p class="text-pink-200/60 text-sm col-span-full glass rounded-2xl p-8 text-center">No letters yet. Click "+ Add Letter" to write one! 💌</p>`;
+        return;
+      }
+      grid.innerHTML = state.letters.map((l) => `
+        <div onclick="readLetter('${escapeHtml(l.id)}')" class="envelope-card glass glass-hover rounded-3xl overflow-hidden cursor-pointer relative group">
+          <div class="h-24 bg-gradient-to-br from-rose-500/35 to-purple-500/30 relative flex items-center justify-center">
+            <div class="envelope-flap absolute inset-x-0 top-0 h-20 bg-rose-400/25"></div>
+            <span class="text-3xl relative z-10 drop-shadow">💌</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-serif text-xl text-white mb-1">${escapeHtml(l.title)}</h3>
+            <p class="text-xs text-pink-200/65 line-clamp-2">${escapeHtml(l.body)}</p>
+          </div>
+          <button onclick="event.stopPropagation(); deleteItem('letters', '${escapeHtml(l.id)}')" class="opacity-75 sm:opacity-0 group-hover:opacity-100 transition absolute top-3 right-3 bg-black/50 hover:bg-rose-600 text-white text-xs w-7 h-7 rounded-full flex items-center justify-center" title="Delete">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.readLetter = (id) => {
+      const l = state.letters.find((x) => x.id === id);
+      if (!l) return;
+      $('readLetterTitle').textContent = l.title;
+      $('readLetterBody').textContent = l.body;
+      openModal('readLetterModal');
+      burstCelebration(24);
+    };
+
+    function renderNotes() {
+      const grid = $('notesGrid');
+      if (!state.notes.length) {
+        grid.innerHTML = `<p class="text-pink-200/60 text-sm glass rounded-2xl p-6">Add cute "Open when…" notes for her! 🥺</p>`;
+        return;
+      }
+      grid.innerHTML = state.notes.map((n) => `
+        <div class="group relative inline-flex">
+          <button onclick="readNote('${escapeHtml(n.id)}')" class="glass glass-hover rounded-full px-5 py-3 text-sm font-medium text-pink-100 flex items-center gap-2 border-rose-300/25 hover:border-rose-400/60">
+            <span class="text-lg">${escapeHtml(n.emoji || '💕')}</span>
+            <span>${escapeHtml(n.label)}</span>
+          </button>
+          <button onclick="deleteItem('notes', '${escapeHtml(n.id)}')" class="opacity-75 sm:opacity-0 group-hover:opacity-100 transition absolute -top-2 -right-1 bg-rose-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center" title="Delete">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.readNote = (id) => {
+      const n = state.notes.find((x) => x.id === id);
+      if (!n) return;
+      $('readNoteEmoji').textContent = n.emoji || '💕';
+      $('readNoteLabel').textContent = n.label;
+      $('readNoteMessage').textContent = n.message;
+      openModal('readNoteModal');
+      burstCelebration(30);
+    };
+
+    // ---------- Add & Delete ----------
+    async function saveCollectionItem(colName, payload) {
+      if (db && currentUser && window.__fb) {
+        try {
+          await window.__fb.addDoc(
+            window.__fb.collection(db, 'artifacts', appId, 'public', 'data', colName),
+            payload
+          );
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      const item = { id: 'local-' + Date.now(), ...payload };
+      if (colName === 'songs' || colName === 'notes') state[colName].push(item);
+      else state[colName].unshift(item);
+      saveLocalState();
+      renderAll();
+    }
+
+    window.deleteItem = async (colName, id) => {
+      if (db && currentUser && window.__fb && !id.startsWith('demo-') && !id.startsWith('local-')) {
+        try {
+          await window.__fb.deleteDoc(
+            window.__fb.doc(db, 'artifacts', appId, 'public', 'data', colName, id)
+          );
+          showToast('Removed!', '🗑️');
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      state[colName] = state[colName].filter((x) => x.id !== id);
+      saveLocalState();
+      renderAll();
+      showToast('Removed!', '🗑️');
+    };
+
+    $('photoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = $('photoFile').files[0];
+      let url = $('photoUrl').value.trim();
+      const caption = $('photoCaption').value.trim();
+      const date = $('photoDate').value.trim();
+
+      if (file) {
+        showToast('Compressing photo…', '📸');
+        url = await compressImage(file);
+      }
+      if (!url) {
+        showToast('Choose a photo or paste a URL!', '⚠️');
+        return;
+      }
+      await saveCollectionItem('photos', { url, caption, date, createdAt: Date.now() });
+      e.target.reset();
+      closeModal('photoModal');
+      burstCelebration(22);
+      showToast('Photo added! 💕', '✅');
+    });
+
+    $('videoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = $('videoTitle').value.trim();
+      const pastedUrl = $('videoUrl').value.trim();
+      const file = $('videoFile').files[0];
+      const caption = $('videoCaption').value.trim();
+
+      let url = pastedUrl;
+      let isLocalBlob = false;
+
+      if (!url && file) {
+        url = URL.createObjectURL(file);
+        isLocalBlob = true;
+      }
+      if (!url) {
+        showToast('Paste a video link or pick a phone video!', '⚠️');
+        return;
+      }
+
+      await saveCollectionItem('videos', { title, url, caption, isLocalBlob, createdAt: Date.now() });
+      e.target.reset();
+      closeModal('videoModal');
+      showToast(isLocalBlob ? 'Local video preview added!' : 'Video link saved! 🎬', '✅');
+    });
+
+    $('songForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveCollectionItem('songs', {
+        title: $('songTitle').value.trim(),
+        artist: $('songArtist').value.trim(),
+        url: $('songUrl').value.trim(),
+        note: $('songNote').value.trim(),
+        createdAt: Date.now()
+      });
+      e.target.reset();
+      closeModal('songModal');
+      showToast('Song added! 🎵', '✅');
+    });
+
+    $('letterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveCollectionItem('letters', {
+        title: $('letterTitle').value.trim(),
+        body: $('letterBody').value.trim(),
+        createdAt: Date.now()
+      });
+      e.target.reset();
+      closeModal('letterModal');
+      burstCelebration(25);
+      showToast('Letter sealed & saved! 💌', '✅');
+    });
+
+    $('noteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await saveCollectionItem('notes', {
+        emoji: $('noteEmoji').value.trim() || '💕',
+        label: $('noteLabel').value.trim(),
+        message: $('noteMessage').value.trim(),
+        createdAt: Date.now()
+      });
+      e.target.reset();
+      $('noteEmoji').value = '💕';
+      closeModal('noteModal');
+      showToast('Pop-up note saved! 🥺', '✅');
+    });
+
+    // ---------- Settings & Backup ----------
+    $('openSettingsBtn').addEventListener('click', () => {
+      $('settingPasskey').value = state.passkey;
+      $('settingTitle').value = state.siteTitle;
+      $('settingFirebase').value = localStorage.getItem(FB_CONFIG_KEY) || '';
+      openModal('settingsModal');
+    });
+
+    $('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const newPass = $('settingPasskey').value.trim() || '0905';
+      const newTitle = $('settingTitle').value.trim() || 'Chérie';
+      const fbRaw = $('settingFirebase').value.trim();
+
+      state.passkey = newPass;
+      state.siteTitle = newTitle;
+      applySiteTitle();
+      saveLocalState();
+
+      if (fbRaw) {
+        try {
+          JSON.parse(fbRaw);
+          localStorage.setItem(FB_CONFIG_KEY, fbRaw);
+          await initSync();
+        } catch {
+          showToast('Invalid Firebase JSON—saved passkey & title locally.', '⚠️');
+          closeModal('settingsModal');
+          return;
+        }
+      } else {
+        localStorage.removeItem(FB_CONFIG_KEY);
+      }
+
+      if (db && currentUser && window.__fb) {
+        try {
+          await window.__fb.setDoc(
+            window.__fb.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'main'),
+            { passkey: newPass, siteTitle: newTitle, updatedAt: Date.now() },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      closeModal('settingsModal');
+      showToast('Settings saved! ⚙️', '✅');
+    });
+
+    $('downloadBackupBtn').addEventListener('click', () => {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html backup! 📥', '✅');
+    });
+
+    // ---------- Countdown ----------
+    function updateCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+      const diff = Math.max(0, target - now);
+      $('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      $('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      $('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      $('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ---------- Canvases ----------
+    const pCanvas = $('particlesCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    const fxCanvas = $('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let ambientParticles = [];
+    let fxParticles = [];
+
+    function resizeCanvases() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+
+    function initAmbient() {
+      ambientParticles = Array.from({ length: 28 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: 6 + Math.random() * 10,
+        speed: 0.25 + Math.random() * 0.6,
+        alpha: 0.15 + Math.random() * 0.35,
+        char: Math.random() > 0.45 ? '♡' : '✦',
+        color: Math.random() > 0.5 ? '#ff8fab' : '#c084fc',
+        drift: (Math.random() - 0.5) * 0.35
+      }));
+    }
+
+    function drawAmbient() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      ambientParticles.forEach((p) => {
+        p.y -= p.speed;
+        p.x += p.drift;
+        if (p.y < -20) {
+          p.y = pCanvas.height + 20;
+          p.x = Math.random() * pCanvas.width;
+        }
+        pCtx.globalAlpha = p.alpha;
+        pCtx.fillStyle = p.color;
+        pCtx.font = `${p.size}px sans-serif`;
+        pCtx.fillText(p.char, p.x, p.y);
+      });
+      requestAnimationFrame(drawAmbient);
+    }
+
+    function burstCelebration(count = 60, originX = window.innerWidth / 2, originY = window.innerHeight * 0.45) {
+      const colors = ['#ff5c8a', '#ffa6c1', '#c084fc', '#fde047', '#ffffff'];
+      const chars = ['❤️', '💖', '✨', '💕', '🎆'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 8.5;
+        fxParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          gravity: 0.14,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.015,
+          color: colors[i % colors.length],
+          emoji: Math.random() > 0.68 ? chars[i % chars.length] : null,
+          size: 4 + Math.random() * 6
+        });
+      }
+    }
+
+    function drawFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      fxParticles = fxParticles.filter((p) => p.life > 0.02);
+      fxParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life -= p.decay;
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        if (p.emoji) {
+          fxCtx.font = `${p.size * 2.4}px sans-serif`;
+          fxCtx.fillText(p.emoji, p.x, p.y);
+        } else {
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      });
+      requestAnimationFrame(drawFx);
+    }
+
+    $('celebrateQuickBtn').addEventListener('click', () => {
+      burstCelebration(70);
+      showToast('Sending you a million kisses! 😘', '🎆');
+    });
+
+    $('finaleFireworksBtn').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          burstCelebration(
+            65,
+            window.innerWidth * (0.2 + Math.random() * 0.6),
+            window.innerHeight * (0.2 + Math.random() * 0.4)
+          );
+        }, i * 320);
+      }
+      showToast('Happy New Year, my forever! 💍❤️', '🎆');
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      initAmbient();
+      drawAmbient();
+      drawFx();
+      initSync();
+    });
+  </script>
+</body>
+</html>
